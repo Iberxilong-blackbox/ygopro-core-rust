@@ -18,7 +18,7 @@ This project is a translation of other people's work:
   ported from it function by function, with the same names and structure.
 - **[CardScripts](https://github.com/ProjectIgnis/CardScripts)** by the Project Ignis contributors.
   Each card in `ygo-cards/src/cards/` is a translation of one of their Lua scripts, with the
-  original Lua as comments next to the Rust. The shared procedures in `ygo-cards/src/aux` and
+  original Lua as comments next to the Rust. The shared procedures in `ygo-cards/src/auxiliary` and
   `ygo-cards/src/procs` are ported from their `utility.lua` and `proc_*.lua` files.
 
 Card data (names, stats, texts) is not included. The engine reads it at runtime from the SQLite card

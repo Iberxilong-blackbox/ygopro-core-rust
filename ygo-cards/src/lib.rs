@@ -4,6 +4,8 @@
 //! Scripts call the API through `lua` (the core's API with the changes the global Lua scripts
 //! make to it), write card functions with `prelude`, and use the constants of `constant.lua`.
 
+// Windows reserves the path component "aux".
+#[path = "auxiliary/mod.rs"]
 pub mod aux;
 pub mod cards;
 pub mod chain;

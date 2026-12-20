@@ -346,7 +346,7 @@ A **value** that is a number is `effect::set_value(d, e, 1000)`. A value that is
 
 Reuse the library's ready-made functions where the Lua does: `aux.bdocon` becomes
 `aux::bdocon()`, `aux.chainreg` becomes `aux::chainreg()`, `Cost.SelfBanish` becomes
-`cost::self_banish()`, and so on. Look in `src/aux/`, `src/cost.rs`, `src/chain.rs`,
+`cost::self_banish()`, and so on. Look in `src/auxiliary/`, `src/cost.rs`, `src/chain.rs`,
 `src/procs/` (see "Library").
 
 
@@ -357,7 +357,7 @@ tells you where its Rust function is:
 
 | Lua                                         | Rust                                           |
 |---------------------------------------------|------------------------------------------------|
-| `aux.X`, `Auxiliary.X` (utility.lua, cards_specific_functions.lua, proc_equip/normal/union/persistent.lua) | `aux::x` (`src/aux/`) |
+| `aux.X`, `Auxiliary.X` (utility.lua, cards_specific_functions.lua, proc_equip/normal/union/persistent.lua) | `aux::x` (`src/auxiliary/`) |
 | `Cost.X`                                    | `cost::x` (`src/cost.rs`)                      |
 | `Chain.X`, `e:GetCardX()`, `e:IsCardX(...)`  | `chain::...` (`src/chain.rs`; generic by `Prop`) |
 | `Xyz.X`, `Link.X`, `Synchro.X`, `Fusion.X`, `Pendulum.X`, `Ritual.X`, `Gemini.X`, `Spirit.X` | `xyz::x`, `link::x`, ... (`src/procs/`) |
@@ -501,7 +501,7 @@ and state kept elsewhere would not be copied.
 
 ## When something is missing
 
-The library (`src/aux/`, `src/cost.rs`, `src/lua/`, `src/procs/`) is a port of the Lua
+The library (`src/auxiliary/`, `src/cost.rs`, `src/lua/`, `src/procs/`) is a port of the Lua
 libraries (`utility.lua`, `proc_*.lua`, ...), and it may still miss a few functions. If the card needs a
 library function, a `ScriptInfo` field or an API function that does not exist, **do not add it
 to the library or the core yourself**. Leave the card unfinished, and report exactly what is

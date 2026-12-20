@@ -14,6 +14,7 @@ use crate::protocol::{BotOption, Identity};
 use crate::state::Snapshot;
 
 /// Exits when the process's parent is gone (the arbiter died): a watcher thread.
+#[cfg(unix)]
 fn end_with_parent() {
     let parent = std::os::unix::process::parent_id();
     std::thread::spawn(move || {
@@ -33,6 +34,7 @@ fn field<T: serde::de::DeserializeOwned>(msg: &Value, key: &str) -> Result<T, St
 /// Serves bots made by `factory` (from the options' values, by name) until "quit" or the end of
 /// the input, as the bot `id` with `options`.
 pub fn serve(id: Identity, options: Vec<BotOption>, mut factory: impl FnMut(&Map<String, Value>) -> Result<Box<dyn Bot>, String>) -> Result<(), String> {
+    #[cfg(unix)]
     end_with_parent();
     let stdin = std::io::stdin();
     let mut out = std::io::stdout().lock();

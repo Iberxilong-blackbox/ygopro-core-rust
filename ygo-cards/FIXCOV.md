@@ -34,7 +34,7 @@ ygo-core/src/constants.rs); card codes are little-endian u32 (`1a ec 86 00` = 0x
    (say which).
 
 Rules: edit only card files ygo-cards/src/cards/c*.rs; do not commit. If the cause is in the
-library (ygo-cards/src/aux, procs, lua, cost.rs, chain.rs) or the core (ygo-core), do NOT
+library (ygo-cards/src/auxiliary, procs, lua, cost.rs, chain.rs) or the core (ygo-core), do NOT
 change it: stop and report the evidence (game, decision, messages, the suspected function and the
 C++/Lua it should match). Conventions: ygo-cards/TRANSLATING.md. Never read or list
 /home/tsoj/Dokumente/Projects or any directory above MAIN. Never use `rm -rf`. Never run a cargo

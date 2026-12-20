@@ -29,7 +29,7 @@ with the decisions printed.
 3. Fix it, rebuild, rerun, until the output ends with `300/300 games identical`.
 
 Rules: edit only card files rust/ygo-cards/src/cards/c*.rs; do not commit. If the cause is in the
-library (rust/ygo-cards/src/aux, procs, lua, cost.rs, chain.rs) or the core (rust/ygo-core), do NOT
+library (rust/ygo-cards/src/auxiliary, procs, lua, cost.rs, chain.rs) or the core (rust/ygo-core), do NOT
 change it: stop and report the evidence (game, decision, messages, the suspected function and the
 C++/Lua it should match). Conventions: rust/ygo-cards/TRANSLATING.md. Never read or list
 /home/tsoj/Dokumente/Projects or any directory above MAIN. Never use `rm -rf`.
