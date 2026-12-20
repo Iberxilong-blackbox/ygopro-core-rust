@@ -15,7 +15,6 @@
 
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
-use std::os::fd::AsFd;
 use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
@@ -93,7 +92,7 @@ impl WindBot {
         let listener = TcpListener::bind("127.0.0.1:0").map_err(|e| e.to_string())?;
         let port = listener.local_addr().map_err(|e| e.to_string())?.port();
         let log = || match self.debug {
-            true => std::io::stderr().as_fd().try_clone_to_owned().map(Stdio::from).unwrap_or(Stdio::null()),
+            true => Stdio::from(std::io::stderr()),
             false => Stdio::null(),
         };
         // (WindBot's card databases: all of the directory's, as a base64 JSON list)
